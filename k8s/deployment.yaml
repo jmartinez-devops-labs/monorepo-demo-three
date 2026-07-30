@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-service-three
+  namespace: default
+  labels:
+    app: demo-service-three
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo-service-three
+  template:
+    metadata:
+      labels:
+        app: demo-service-three
+    spec:
+      containers:
+        - name: demo-service-three
+          image: sshjavi/demo-service-three:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
